@@ -1,0 +1,37 @@
+services:
+  auth:
+    build: ./auth
+    ports:
+      - "5001:5001"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-default-dev-secret-key}
+      - DATABASE_URL=postgresql://fvuser:fvpassword@futurevest-db.cluster-cn4qiou48i3r.us-east-1.rds.amazonaws.com:5432/futurevest
+
+  stocks:
+    build: ./stocks
+    ports:
+      - "5002:5002"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-default-dev-secret-key}
+      - DEPLOYMENT_MODE=${DEPLOYMENT_MODE:-local}
+      - PYTHONPATH=/app
+    command: python app.py
+    restart: always
+
+  tooltips:
+    build: ./tooltips
+    ports:
+      - "5003:5003"
+
+  watchlist:
+    build: ./watchlist
+    ports:
+      - "5004:5004"
+    volumes:
+      - ./watchlist:/app
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-default-dev-secret-key}
+      - DATABASE_URL=postgresql://fvuser:fvpassword@futurevest-db.cluster-cn4qiou48i3r.us-east-1.rds.amazonaws.com:5432/futurevest
+
+volumes:
+  postgres_data:

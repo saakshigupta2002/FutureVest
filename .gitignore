@@ -1,0 +1,35 @@
+# === GLOBAL ===
+.DS_Store
+Thumbs.db
+*.log
+*.pyc
+*.sqlite3
+
+# === BACKEND (Python/Flask) ===
+__pycache__/
+.venv/
+services/**/.venv/
+htmlcov/
+*.db
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/creds.env
+backend/instance/
+backend/migrations/
+
+# === FRONTEND (Node/React) ===
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.env
+
+# === IDEs and editors ===
+.vscode/
+.idea/
+*.swp
+
+# === macOS & Windows ===
+ehthumbs.db
+Icon?
+desktop.ini

@@ -1,0 +1,7 @@
+flask
+requests
+python-dotenv
+yfinance
+pandas
+flask-cors
+Flask-CORS

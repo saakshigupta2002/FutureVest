@@ -1,0 +1,133 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Color scheme variables */
+:root {
+  --primary-color: #512C85;
+  --primary-dark: #452473;
+  --primary-light: #8b5cf6;
+  --primary-ultralight: #f5f3ff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --error-color: #ef4444;
+  
+  /* For backward compatibility - mapping purple variables */
+  --purple-primary: #512C85;
+  --purple-dark: #452473;
+  --purple-medium: #5F3399;
+  --purple-light: #8b5cf6;
+  --purple-ultralight: #f5f3ff;
+  
+  /* Layout density variables */
+  --spacing-compact: 12px;
+  --spacing-normal: 20px;
+  --spacing-spacious: 30px;
+  
+  --card-padding-compact: 16px;
+  --card-padding-normal: 24px;
+  --card-padding-spacious: 32px;
+  
+  --card-spacing-compact: 16px;
+  --card-spacing-normal: 24px;
+  --card-spacing-spacious: 32px;
+  
+  --grid-gap-compact: 16px;
+  --grid-gap-normal: 24px;
+  --grid-gap-spacious: 32px;
+  
+  --chart-height-compact: 150px;
+  --chart-height-normal: 250px;
+  --chart-height-spacious: 350px;
+  
+  /* Default to normal initially */
+  --current-spacing: var(--spacing-normal);
+  --current-card-padding: var(--card-padding-normal);
+  --current-card-spacing: var(--card-spacing-normal);
+  --current-grid-gap: var(--grid-gap-normal);
+  --current-chart-height: var(--chart-height-normal);
+}
+
+/* Density Classes */
+.compact-layout {
+  --current-spacing: var(--spacing-compact);
+  --current-card-padding: var(--card-padding-compact);
+  --current-card-spacing: var(--card-spacing-compact);
+  --current-grid-gap: var(--grid-gap-compact);
+  --current-chart-height: var(--chart-height-compact);
+}
+
+.normal-layout {
+  --current-spacing: var(--spacing-normal);
+  --current-card-padding: var(--card-padding-normal);
+  --current-card-spacing: var(--card-spacing-normal);
+  --current-grid-gap: var(--grid-gap-normal);
+  --current-chart-height: var(--chart-height-normal);
+}
+
+.spacious-layout {
+  --current-spacing: var(--spacing-spacious);
+  --current-card-padding: var(--card-padding-spacious);
+  --current-card-spacing: var(--card-spacing-spacious);
+  --current-grid-gap: var(--grid-gap-spacious);
+  --current-chart-height: var(--chart-height-spacious);
+}
+
+/* Page container padding adjusted after removing sidebar */
+.page-container {
+  padding-top: 130px; /* Total height of both nav bars */
+  padding-left: var(--current-spacing);
+  padding-right: var(--current-spacing);
+  background-color: white;
+}
+
+/* Dashboard pages with sidebar */
+.page-container.dashboard-page {
+  padding-top: 130px; /* Keep this for consistency */
+  padding-left: 240px; /* Match exactly the sidebar width */
+  padding-right: var(--current-spacing);
+  padding-bottom: var(--current-spacing);
+}

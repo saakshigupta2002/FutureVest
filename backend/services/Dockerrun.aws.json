@@ -1,0 +1,70 @@
+{
+  "AWSEBDockerrunVersion": 2,
+  "containerDefinitions": [
+    {
+      "name": "auth",
+      "image": "auth",
+      "build": "./auth",
+      "essential": true,
+      "memory": 128,
+      "portMappings": [
+        { "hostPort": 5001, "containerPort": 5001 }
+      ],
+      "environment": [
+        { "name": "SECRET_KEY", "value": "请在此处填写你的密钥" }
+      ],
+      "links": ["db"]
+    },
+    {
+      "name": "stocks",
+      "image": "stocks",
+      "build": "./stocks",
+      "essential": true,
+      "memory": 128,
+      "portMappings": [
+        { "hostPort": 5002, "containerPort": 5002 }
+      ],
+      "environment": [
+        { "name": "SECRET_KEY", "value": "请在此处填写你的密钥" }
+      ]
+    },
+    {
+      "name": "tooltips",
+      "image": "tooltips",
+      "build": "./tooltips",
+      "essential": true,
+      "memory": 128,
+      "portMappings": [
+        { "hostPort": 5003, "containerPort": 5003 }
+      ]
+    },
+    {
+      "name": "watchlist",
+      "image": "watchlist",
+      "build": "./watchlist",
+      "essential": true,
+      "memory": 128,
+      "portMappings": [
+        { "hostPort": 5004, "containerPort": 5004 }
+      ],
+      "environment": [
+        { "name": "SECRET_KEY", "value": "请在此处填写你的密钥" }
+      ],
+      "links": ["db"]
+    },
+    {
+      "name": "db",
+      "image": "postgres:13",
+      "essential": true,
+      "memory": 128,
+      "portMappings": [
+        { "hostPort": 5432, "containerPort": 5432 }
+      ],
+      "environment": [
+        { "name": "POSTGRES_USER", "value": "fvuser" },
+        { "name": "POSTGRES_PASSWORD", "value": "fvpassword" },
+        { "name": "POSTGRES_DB", "value": "futurevest" }
+      ]
+    }
+  ]
+} 

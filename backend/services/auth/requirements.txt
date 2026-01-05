@@ -1,0 +1,6 @@
+flask
+Flask-CORS
+flask_sqlalchemy
+psycopg2-binary
+pyjwt
+werkzeug
